@@ -1,0 +1,76 @@
+<mvc:View 
+    xmlns="sap.m" 
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:layout="sap.ui.layout.form"
+    controllerName="app1.controller.ProductsAdd">
+
+    <App id="app3" class="fullHeight">
+    <Page id="AddProductPage" title="Add New Product" class="fullHeight">
+        <content>
+            <VBox id="_IDGenVBox10" class="fullHeight">
+                <Panel id="_IDGenPanel1" class="sapUiResponsiveMargin" width="auto">
+                <content>
+                    <layout:SimpleForm
+    id="AddProductForm"
+    layout="ResponsiveGridLayout"
+    editable="true"
+    title="Product Details"
+    width="100%">
+
+    <Label text="Product Name"/>
+    <Input id="inputName"
+           value="{productAddModel>/name}"
+           placeholder="Enter product name"/>
+
+    <Label text="Description"/>
+    <TextArea id="inputDescription"
+              value="{productAddModel>/description}"
+              placeholder="Enter product description"
+              rows="2"/>
+
+    <Label text="Category"/>
+    <Input id="inputCategory"
+           value="{productAddModel>/category}"
+           placeholder="Enter category"/>
+
+    <Label text="Price"/>
+    <Input id="inputPrice"
+           value="{productAddModel>/price}"
+           placeholder="Enter price"
+           type="Number"/>
+
+    <Label text="Stock Level"/>
+    <Input id="inputStock"
+           value="{productAddModel>/stockLevel}"
+           placeholder="Enter stock quantity"
+           type="Number"/>
+
+    <Label text="Reorder Threshold"/>
+    <Input id="inputReorderThreshold"
+           value="{productAddModel>/reorderThreshold}"
+           placeholder="Enter reorder level"
+           type="Number"/>
+
+    <Label text="Supplier"/>
+    <ComboBox id="inputSupplier"
+              selectedKey="{productAddModel>/supplier}"
+              items="{/Suppliers}">
+        <core:ListItem key="{ID}" text="{name}"/>
+    </ComboBox>
+
+    <HBox justifyContent="SpaceBetween">
+        <Button text="Save Product" type="Emphasized" press="onSaveProduct"/>
+        <Button text="Cancel" type="Reject" press="onNavBack"/>
+    </HBox>
+
+</layout:SimpleForm>
+
+                </content>
+           </Panel>
+            </VBox>
+        </content>
+    </Page>
+    </App>
+</mvc:View>

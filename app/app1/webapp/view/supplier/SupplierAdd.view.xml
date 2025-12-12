@@ -1,0 +1,52 @@
+<mvc:View
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:layout="sap.ui.layout.form"
+    controllerName="app1.controller.supplier.SupplierAdd">
+
+    <App id="appSupplierAdd" class="fullHeight">
+        <Page id="AddSupplierPage" title="Add New Supplier" class="fullHeight">
+            <content>
+                <VBox class="fullHeight">
+                    <Panel class="sapUiResponsiveMargin" width="auto">
+                        <content>
+
+                            <layout:SimpleForm
+                                id="AddSupplierForm"
+                                layout="ResponsiveGridLayout"
+                                editable="true"
+                                title="Supplier Details"
+                                width="100%">
+
+                                <Label text="Supplier Name"/>
+                                <Input id="inputSupplierName" placeholder="Enter supplier name"/>
+
+                                <Label text="Contact Person"/>
+                                <Input id="inputContactPerson" placeholder="Enter contact person"/>
+
+                                <Label text="Contact Email"/>
+                                <Input id="inputContactEmail" placeholder="Enter email" type="Email"/>
+
+                                <Label text="Contact Phone"/>
+                                <Input id="inputContactPhone" placeholder="Enter phone number" type="Tel"/>
+
+                                <Label text="Address"/>
+                                <TextArea id="inputAddress" placeholder="Enter address" rows="2"/>
+
+                                <HBox justifyContent="SpaceBetween">
+                                    <Button text="Save Supplier" type="Emphasized" press="onSaveSupplier"/>
+                                    <Button text="Cancel" type="Reject" press="onNavBack"/>
+                                </HBox>
+
+                            </layout:SimpleForm>
+
+                        </content>
+                    </Panel>
+                </VBox>
+            </content>
+        </Page>
+    </App>
+
+</mvc:View>

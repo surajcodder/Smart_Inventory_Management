@@ -1,0 +1,77 @@
+<mvc:View xmlns="sap.m"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns:layout="sap.ui.layout.form"
+          controllerName="app1.controller.supplier.SupplierView">
+
+    <Page id="supplierPage" title="Supplier Management">
+        <content>
+
+            <!-- Search Bar -->
+            <Toolbar id="supplierToolbar">
+                <SearchField id="supplierSearchField" 
+                             placeholder="Search Suppliers..." 
+                             liveChange="onSearch"/>
+                <ToolbarSpacer/>
+                <Button id="addSupplierBtn" 
+                        text="Add Supplier" 
+                        icon="sap-icon://add" 
+                        press="onAddSupplier"/>
+            </Toolbar>
+
+            <!-- Supplier Table -->
+            <Table id="supplierTable" items="{/Suppliers}">
+                <columns>
+                    <Column>
+                        <Text text="Name"/>
+                    </Column>
+                    <Column>
+                        <Text text="Contact Person"/>
+                    </Column>
+                    <Column>
+                        <Text text="Email"/>
+                    </Column>
+                    <Column>
+                        <Text text="Phone"/>
+                    </Column>
+                    <Column>
+                        <Text text="Address"/>
+                    </Column>
+                    <Column>
+                        <Text text="Rating"/>
+                    </Column>
+                    <Column>
+                        <Text text="Last Delivery"/>
+                    </Column>
+                    <Column>
+                        <Text text="Actions"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{name}"/>
+                            <Text text="{contactPerson}"/>
+                            <Text text="{contactEmail}"/>
+                            <Text text="{contactPhone}"/>
+                            <Text text="{address}"/>
+                            <Text text="{rating}"/>
+                            <Text text="{ path: 'lastDelivery', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'yyyy-MM-dd' } }"/>
+                            
+                            <HBox>
+                                <Button text="Edit" 
+                                        icon="sap-icon://edit" 
+                                        press="onEditSupplier"/>
+                                <Button text="Delete" 
+                                        icon="sap-icon://delete" 
+                                        type="Reject" 
+                                        press="onDeleteSupplier"/>
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content>
+    </Page>
+</mvc:View>

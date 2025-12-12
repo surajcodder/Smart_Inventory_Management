@@ -1,0 +1,55 @@
+<mvc:View
+    controllerName="app1.controller.customer.addCustomer"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page title="Add New Customer" class="sapUiContentPadding">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+                    <f:content>
+
+                        <Label text="Customer Name" />
+                        <Input id="inputName" value="{newCustomerModel>/name}" placeholder="Enter customer name"/>
+
+                        <Label text="Email" />
+                        <Input id="inputEmail" value="{newCustomerModel>/email}" type="Email" placeholder="Enter email"/>
+
+                        <Label text="Phone" />
+                        <Input id="inputPhone" value="{newCustomerModel>/phone}" placeholder="Enter phone number"/>
+
+                        <Label text="Address" />
+                        <TextArea id="inputAddress" value="{newCustomerModel>/address}" rows="3" placeholder="Enter address"/>
+
+                        <Label text="Total Spent" />
+                        <Input id="inputTotalSpent" value="{newCustomerModel>/totalSpent}" type="Number" placeholder="0.00"/>
+
+                        <Label text="Total Orders" />
+                        <Input id="inputTotalOrders" value="{newCustomerModel>/totalOrders}" type="Number" placeholder="0"/>
+
+                        <Label text="Joined At" />
+                        <DateTimePicker id="inputJoinedAt" value="{newCustomerModel>/joinedAt}" placeholder="Select date and time"/>
+
+                        <Label text="Last Order At" />
+                        <DateTimePicker id="inputLastOrderAt" value="{newCustomerModel>/lastOrderAt}" placeholder="Select date and time"/>
+
+                    </f:content>
+
+                </f:SimpleForm>
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button text="Cancel" type="Reject" press="onNavBack"/>
+                <Button text="Save" type="Accept" press="onSaveCustomer"/>
+            </Toolbar>
+        </footer>
+
+    </Page>
+</mvc:View>
